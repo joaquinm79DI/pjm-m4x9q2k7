@@ -421,7 +421,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&UI.
 var CU=ld("ag_cu",null),cuTs=0,cuBusy=false;
 function cuApply(){var m=q("#main");if(!m||UI.tab!=="cuentas")return;
  var dp=new DOMParser().parseFromString(CU.html,"text/html"),b=dp.querySelector(".cu");
- if(b){var st=q("#cust");if(!st){st=document.createElement("style");st.id="cust";document.head.appendChild(st)}
+ if(b){var nt=b.querySelector(".cu-note");if(nt)nt.remove();var st=q("#cust");if(!st){st=document.createElement("style");st.id="cust";document.head.appendChild(st)}
   st.textContent=Array.prototype.map.call(dp.querySelectorAll("style"),function(x){return x.textContent}).join("\n");
   m.innerHTML='<div id="cuw">'+b.outerHTML+'</div><div id="cum" style="text-align:center;color:var(--g3);font-size:11px;padding:4px"></div>'}
  else{m.innerHTML='<iframe id="cuf" style="width:100%;height:calc(100vh - 140px);border:0"></iframe><div id="cum"></div>';q("#cuf").srcdoc=CU.html}}
