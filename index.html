@@ -435,7 +435,7 @@ function fzSt(off){var e=q("#fzr .fz-st");if(!FD)return;var st=FZ.status(FD,off)
 function fzView(){q("#nw").style.display="none";fzShow(false);fzLoad(false)}
 function fzLoad(force){if(fzBusy||(!force&&Date.now()-fzTs<8000))return;fzBusy=true;fzTs=Date.now();
  fx(GS+"?action=finanzas&token="+encodeURIComponent(TK),25000).then(function(j){if(!(j&&j.ok))throw 0;fzBusy=false;fzF=0;FZ.cached=false;var k=JSON.stringify(j,function(a,v){return a==="ts"||a==="act"||a==="utc"?undefined:v}),ch=!FD||FD._k!==k||FD._off;j._k=k;FD=j;sv("ag_fz",j);if(ch)fzShow(false);else fzSt(false)}).catch(function(){fzBusy=false;fzF++;if(fzF<3&&navigator.onLine!==false){setTimeout(function(){fzLoad(true)},4000);return}FZ.cached=false;if(FD){FD._off=1;fzSt(true)}else if(UI.tab==="fin"&&q("#main"))q("#main").innerHTML='<div class="fz"><div class="fz-em">No se pudo leer Finanzas. Revisá la conexión.</div></div>'})}
-setInterval(function(){if(!document.hidden&&UI.tab==="fin")fzLoad()},15000);setInterval(function(){if(UI.tab==="fin"&&FD)fzSt(!!FD._off)},60000);
+setInterval(function(){if(!document.hidden&&UI.tab==="fin")fzLoad()},6000);setInterval(function(){if(UI.tab==="fin"&&FD)fzSt(!!FD._off)},60000);
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&UI.tab==="fin")fzLoad(true)});
 /* ---- pestaña Tarjetas: la app grande manda la vista armada al script; acá se muestra con los mismos colores y tipografía del celu ---- */
 var CU=ld("ag_cu",null),cuTs=0,cuBusy=false;
